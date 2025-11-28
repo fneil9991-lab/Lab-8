@@ -1,0 +1,40 @@
+
+type Product {
+    id: ID!
+    name: String!
+    price: Float!
+}
+
+
+type Query {
+    allProducts: [Product!]!
+
+
+    productById(id: ID!): Product
+}
+
+
+
+type Mutation {
+
+    addNew(
+        name: String!
+        price: Float!
+    ): Product!
+
+
+    updateProduct(
+        id: ID!
+        name: String!
+        price: Float!
+    ): Product
+
+
+    deleteProduct(id: ID!): String!
+}
+
+
+type Subscription {
+
+    reactiveFetchProducts: [Product!]!
+}
